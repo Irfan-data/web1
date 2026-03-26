@@ -1,0 +1,111 @@
+
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab_Html_First_Assignment</title>
+    <link rel="stylesheet" href="TASK.CSS">
+</head>
+<body>
+    <header>
+        <div class="div">
+            <img src="task2.png" alt="Task Logo">
+            <p>Web Technologie Task Flow (Assignment 1 & Section A)</p>
+            <button id="logout-btn">Logout</button>
+        </div>
+    
+        <br><br>
+
+        <nav>
+            <a href="#">Dashboard</a>
+            <a href="#"> Task </a>
+            <a href="#">New Task </a>
+        </nav>   
+    </header>
+
+    <br><br>
+
+    <section>
+        <div class="div1">
+            <h2>My Tasks</h2>
+
+            <pre> Task 1: Complete Html Assignment  
+      Status: In progress </pre>
+
+            <pre> Task 2: Studing CSS Flex Box 
+      Status: In pending </pre>
+
+            <pre> Task 3: Waiting for Java Script 
+      Status: Excited</pre> 
+
+            <pre> Task 4: Prepare Web Notes 
+      Status: In progress</pre>  
+
+            <pre> Task 5: Submit project is in Waiting 
+      Status: Excited</pre>  
+        </div>
+
+        <div class="div2">
+            <form id="taskForm">
+                <h2>Create a Task</h2>
+
+                <label>Title:</label>
+                <input type="text" placeholder="Enter title" id="taskTitle">
+                <br>
+
+                <label>Category:</label>
+                <input type="text" placeholder="Select Category" id="taskCategory">
+                <br>
+
+                <label>Content:</label>
+                <input type="text" placeholder="Enter Content" id="taskContent">
+                <br>
+
+                <div class="form-buttons">
+                    <button class="submit-btn" type="submit">Submit</button>
+                    <button class="cancel-btn" type="reset">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p class="fo">2026 Task Flow ---- CS4 77777 ---- Web Technologie---- Irfan Ali 0343xxxxxxxxxx </p>
+    </footer>
+
+    <!-- JavaScript Section -->
+    <script>
+        // Logout button click
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            alert('You have been logged out!');
+        });
+
+        // Form submission
+        document.getElementById('taskForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // prevent page refresh
+
+            // Get form values
+            let title = document.getElementById('taskTitle').value;
+            let category = document.getElementById('taskCategory').value;
+            let content = document.getElementById('taskContent').value;
+
+            if(title === '' || category === '' || content === '') {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            // Create new task element
+            let newTask = document.createElement('pre');
+            newTask.textContent = ` Task: ${title} \n Category: ${category} \n Content: ${content} \n Status: Pending`;
+
+            // Append to My Tasks section
+            document.querySelector('.div1').appendChild(newTask);
+
+            // Clear form
+            document.getElementById('taskForm').reset();
+
+            alert('Task added successfully!');
+        });
+    </script>
+</body>
+</html>
